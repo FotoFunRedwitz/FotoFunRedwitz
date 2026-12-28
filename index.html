@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="Style.css">
     <link rel="icon" href="Favicon.png" type="image/png">
     <link rel="shortcut icon" href="Favicon.png" type="image/png">
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 
@@ -174,7 +175,7 @@
                         <li>Auf- & Abbau der Fotobox (30km Radius inklusive)</li>
                         <li>Download aller Bilder per USB-Stick/Cloud</li>
                         <li>Highspeed-Drucker (ca. 10s je Ausdruck)</li>
-                        <li>200 Ausdrucke im Format 10x15cm (oder 400 Audrucke im Format 5x15cm)</li>
+                        <li>200 Ausdrucke im Format 10x15cm (oder 400 Ausdrucke im Format 5x15cm)</li>
                         <li>Mehrstreifen-Drucke werden automatisch geschnitten</li>
                     </ul>
                 </div>
@@ -200,7 +201,7 @@
                         <li>Auf- & Abbau der Fotobox (30km Radius inklusive)</li>
                         <li>Download aller Bilder per USB-Stick/Cloud</li>
                         <li>Highspeed-Drucker (ca. 10s je Ausdruck)</li>
-                        <li>400 Ausdrucke im Format 10x15cm (oder 800 Audrucke im Format 5x15cm)</li>
+                        <li>400 Ausdrucke im Format 10x15cm (oder 800 Ausdrucke im Format 5x15cm)</li>
                         <li>Mehrstreifen-Drucke werden automatisch geschnitten</li>
                     </ul>
                 </div>
@@ -240,7 +241,7 @@
 
    <section id="contact-form-section">
     <h1>Deine Anfrage</h1>
-    <form id="contact-form" action="https://formspree.io/f/xpwqjvwo" method="POST">
+    <form id="contact-form" action="https://script.google.com/macros/s/AKfycbxA09C1y6AFOnrSIKwQfJN9eRI8SKfL2EvT9fNJ8maymDAfqIvuuRqxmNrq4Em8uUSoJQ/exec" method="POST">
         <div class="form-group">
             <div class="form-column">
                 <h2>Deine Kontaktdaten</h2>
@@ -282,32 +283,36 @@
                     <option value="Weitere">Weitere</option>
                 </select>
 
-                <label>Adresse identisch?</label>
-                <div class="checkbox-group">
-                    <input type="radio" name="same-address" value="ja" onclick="copyAddress(true)">
-                    <label> ja</label>
-                    <input type="radio" name="same-address" value="nein" onclick="copyAddress(false)">
-                    <label> nein</label>
+                <div id="firma-bereich" hidden>
+                    <label for="firma">Firmenname*</label>
+                    <input type="text" id="firma" name="firma" disabled required>
                 </div>
 
+                <label class="adresse-gleich">
+                    <input type="checkbox" id="same-address">
+                    Das Event findet an meiner Adresse statt
+                </label>
+
+                <div id="event-adresse">
                 <label for="event-street">Straße*</label>
-                <input type="text" id="event-street" name="event-street" placeholder="" readonly>
+                <input type="text" id="event-street" name="event-street" placeholder="" required>
 
                 <label for="event-house-number">Hausnummer*</label>
-                <input type="text" id="event-house-number" name="event-house-number" placeholder="" readonly>
+                <input type="text" id="event-house-number" name="event-house-number" placeholder="" required>
 
                 <label for="event-zip">Postleitzahl*</label>
-                <input type="text" id="event-zip" name="event-zip" placeholder="" readonly>
+                <input type="text" id="event-zip" name="event-zip" placeholder="" required>
 
                 <label for="event-city">Ort*</label>
-                <input type="text" id="event-city" name="event-city" placeholder="" readonly>
+                <input type="text" id="event-city" name="event-city" placeholder="" required>
+                </div>
 
                 <label for="message">Deine Nachricht an uns</label>
                 <textarea id="message" name="message" rows="4" placeholder="Sonderwünsche, Beginn der Feier etc."></textarea>
             </div>
         </div>
         <div class="package_choice">
-            <h2 for="event-type">FotoFun Packet*</h2>
+            <h2 for="event-type">FotoFun Paket*</h2>
                 <select id="package-type" name="package-type" required>
                     <option value="">Bitte auswählen</option>
                     <option value="Lite">Lite</option>
@@ -318,6 +323,7 @@
         <div class="calendar-container">
             <h2 for="date">Wunschtermin*</h2>
             <input type="date" id="date" name="date" required>
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAHEKV4dxO3OmAzY3"></div>
             <button id="contact-submit" class="large-submit-button" type="submit">unverbindlich Anfragen</button>
             <p></p>
         </div>
@@ -359,7 +365,7 @@
             </details>
             <details>
                 <summary>Bis wann kann ich die Fotobox wieder stornieren?</summary>
-                <div>Innerhalb der gesetzlichen Widerrufsfrist von 14 Tagen nach Beauftragung ist die Stronierung kostenlos. Nach Ablauf der 14-tägigen Frist fallen Stornierungsgebühren an, diese findest du in unseren AGBs. Ein Verschieben des Termins ist natürlich je nach Verfügbarkeit möglich, sofern die Terminverschiebung rechtzeitig angefragt wird (mindestens 14 Tage).</div>
+                <div>Innerhalb der gesetzlichen Widerrufsfrist von 14 Tagen nach Beauftragung ist die Stornierung kostenlos. Nach Ablauf der 14-tägigen Frist fallen Stornierungsgebühren an, diese findest du in unseren AGBs. Ein Verschieben des Termins ist natürlich je nach Verfügbarkeit möglich, sofern die Terminverschiebung rechtzeitig angefragt wird (mindestens 14 Tage).</div>
             </details>
             <details>
                 <summary>Haftung: Was ist, wenn etwas passiert?</summary>
@@ -403,7 +409,7 @@
             </details>
             <details>
                 <summary>Funktioniert die Fotobox auch in dunklen Räumen?</summary>
-                <div>Dank des professionellen Stioblitzes gehören schlecht belichtete Fotos der Vergangenheit an. Eine extra Ausleuchtung des Raumes ist nicht zwingend notwendig. Der Blitz erzeugt ein weiches, indirektes Licht für den speziellen Hollywood Effekt. So kann die Fotobox für absolut jedes Event genutzt werden.</div>
+                <div>Dank des professionellen Studioblitzes gehören schlecht belichtete Fotos der Vergangenheit an. Eine extra Ausleuchtung des Raumes ist nicht zwingend notwendig. Der Blitz erzeugt ein weiches, indirektes Licht für den speziellen Hollywood Effekt. So kann die Fotobox für absolut jedes Event genutzt werden.</div>
             </details>
             <details>
                 <summary>Wie groß ist das Display der Fotobox?</summary>
@@ -470,5 +476,6 @@
 
     <script src="script.js"></script>
 
+    <script src="consent.js"></script>
 </body>
 </html>
