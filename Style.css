@@ -1658,3 +1658,29 @@ position: relative;
         font-size: 1.1rem;
     }
 }
+
+/* Haken "Event an meiner Adresse" */
+.form-column .adresse-gleich {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.adresse-gleich input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: #2d3e2b;
+}
+
+#event-adresse {
+    width: 100%;
+}
