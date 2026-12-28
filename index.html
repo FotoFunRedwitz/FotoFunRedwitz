@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="Style.css">
     <link rel="icon" href="Favicon.png" type="image/png">
     <link rel="shortcut icon" href="Favicon.png" type="image/png">
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 
@@ -240,7 +241,7 @@
 
    <section id="contact-form-section">
     <h1>Deine Anfrage</h1>
-    <form id="contact-form" action="https://formspree.io/f/xpwqjvwo" method="POST">
+    <form id="contact-form" action="https://script.google.com/macros/s/AKfycbxA09C1y6AFOnrSIKwQfJN9eRI8SKfL2EvT9fNJ8maymDAfqIvuuRqxmNrq4Em8uUSoJQ/exec" method="POST">
         <div class="form-group">
             <div class="form-column">
                 <h2>Deine Kontaktdaten</h2>
@@ -282,25 +283,29 @@
                     <option value="Weitere">Weitere</option>
                 </select>
 
-                <label>Adresse identisch?</label>
-                <div class="checkbox-group">
-                    <input type="radio" name="same-address" value="ja" onclick="copyAddress(true)">
-                    <label> ja</label>
-                    <input type="radio" name="same-address" value="nein" onclick="copyAddress(false)">
-                    <label> nein</label>
+                <div id="firma-bereich" hidden>
+                    <label for="firma">Firmenname*</label>
+                    <input type="text" id="firma" name="firma" disabled required>
                 </div>
 
+                <label class="adresse-gleich">
+                    <input type="checkbox" id="same-address">
+                    Das Event findet an meiner Adresse statt
+                </label>
+
+                <div id="event-adresse">
                 <label for="event-street">Straße*</label>
-                <input type="text" id="event-street" name="event-street" placeholder="" readonly>
+                <input type="text" id="event-street" name="event-street" placeholder="" required>
 
                 <label for="event-house-number">Hausnummer*</label>
-                <input type="text" id="event-house-number" name="event-house-number" placeholder="" readonly>
+                <input type="text" id="event-house-number" name="event-house-number" placeholder="" required>
 
                 <label for="event-zip">Postleitzahl*</label>
-                <input type="text" id="event-zip" name="event-zip" placeholder="" readonly>
+                <input type="text" id="event-zip" name="event-zip" placeholder="" required>
 
                 <label for="event-city">Ort*</label>
-                <input type="text" id="event-city" name="event-city" placeholder="" readonly>
+                <input type="text" id="event-city" name="event-city" placeholder="" required>
+                </div>
 
                 <label for="message">Deine Nachricht an uns</label>
                 <textarea id="message" name="message" rows="4" placeholder="Sonderwünsche, Beginn der Feier etc."></textarea>
@@ -318,6 +323,7 @@
         <div class="calendar-container">
             <h2 for="date">Wunschtermin*</h2>
             <input type="date" id="date" name="date" required>
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAHEKV4dxO3OmAzY3"></div>
             <button id="contact-submit" class="large-submit-button" type="submit">unverbindlich Anfragen</button>
             <p></p>
         </div>
@@ -470,5 +476,6 @@
 
     <script src="script.js"></script>
 
+    <script src="consent.js"></script>
 </body>
 </html>
