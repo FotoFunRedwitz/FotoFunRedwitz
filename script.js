@@ -130,3 +130,30 @@ changeText();
   anlass.addEventListener("change", pruefen);
   pruefen(); // falls der Browser die Auswahl wiederherstellt
 })();
+
+// Formular absenden und danach zur Danke-Seite wechseln
+(() => {
+  const form = document.getElementById("contact-form");
+  if (!form) return;
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const knopf = document.getElementById("contact-submit");
+    const beschriftung = knopf.textContent;
+    knopf.disabled = true;
+    knopf.textContent = "Wird gesendet …";
+    try {
+      const antwort = await fetch(form.action, { method: "POST", body: new URLSearchParams(new FormData(form)) });
+      const text = await antwort.text();
+      if (antwort.ok && text.startsWith("Danke")) {
+        location.href = "danke.html";
+        return;
+      }
+      alert(text.startsWith("<") ? "Das hat leider nicht geklappt." : text);
+    } catch (fehler) {
+      alert("Wir konnten den Versand nicht bestätigen. Bitte melde dich per Mail an fotofunredwitz@gmail.com.");
+    }
+    knopf.disabled = false;
+    knopf.textContent = beschriftung;
+    if (window.turnstile) turnstile.reset();
+  });
+})();
